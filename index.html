@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadra — Conciliaciones contables y tributarias para Paraguay</title>
-<meta name="description" content="Quadra concilia la RG 90 y los bancos de tus clientes y lleva su contabilidad: libros, asientos, balances y formularios.">
+<meta name="description" content="Quadra concilia la RG 90/2021 y los bancos de tus clientes y lleva su contabilidad: libros, asientos, balances y formularios.">
 <script>
 (function(){var t;try{t=localStorage.getItem('quadra-theme')}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
@@ -260,7 +260,7 @@ section{position:relative}
 .vis-foot .num{font-size:15px;color:var(--ink)}
 
 
-/* ---------- Pantalla de la app (RG 90) ---------- */
+/* ---------- Pantalla de la app (RG 90/2021) ---------- */
 .qa-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 28px;padding:2px 0 18px}
 .qa-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 100%/40px 8px repeat-x,linear-gradient(90deg,var(--line-2) 1px,transparent 1px) 0 100%/8px 4px repeat-x}
 .qa-title{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--ink)}
@@ -287,7 +287,9 @@ section{position:relative}
 .qa-tbl .n.ok{color:var(--ok)}
 .qa-tbl .n.err{color:#B4372B;font-weight:500}
 .qa-tbl tr.err td{background:#FDECEA}
-.qa-tbl .msg{font-size:11.5px;color:var(--ink-2)}
+.qa-tbl .msg{font-size:11.5px;color:var(--ink-2);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.qa-tbl th,.qa-tbl td{padding:0 6px}
+.qa-tbl td:first-child{max-width:150px}
 .qa-tbl tbody tr:last-child td{border-bottom:3px double var(--line)}
 .qa-actions{display:flex;gap:8px;justify-content:flex-end;padding:14px 0 18px}
 .qa-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);font-size:12px;color:var(--ink-2);background:var(--surface)}
@@ -296,7 +298,7 @@ section{position:relative}
 html[data-theme="dark"] .qa-figs .err dd,html[data-theme="dark"] .qa-tbl .n.err{color:#F08A7E}
 html[data-theme="dark"] .qa-tbl tr.err td{background:rgba(240,138,126,.09)}
 html[data-theme="dark"] .qa-btn.p{background:var(--mint);border-color:var(--mint);color:var(--navy-950)}
-/* carga RG 90 */
+/* carga RG 90/2021 */
 .qa-lados{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .qa-lado{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);display:grid;gap:10px;align-content:start}
 .qa-lado header{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start}
@@ -662,7 +664,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   <div class="hero-grid-lines" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill rv"><b>Quadra</b> Conciliación RG 90, bancaria y sistema contable</span>
+      <span class="pill rv"><b>Quadra</b> Conciliación RG 90/2021, bancaria y sistema contable</span>
       <h1 class="rv d1">Cada guaraní,<br><span class="serif">conciliado.</span></h1>
       <p class="sub rv d2">Quadra cruza tu libro de compras y ventas con el registro de comprobantes de Marangatu y tus extractos con el mayor de bancos. Y lleva la contabilidad de cada cliente: libros, asientos, balances y formularios en un mismo lugar.</p>
       <div class="hero-actions rv d3">
@@ -702,9 +704,9 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
           <div class="qa-head">
             <div>
               <h4 class="qa-title">Resultados de conciliación</h4>
-              <p class="qa-lede">Cada fila compara el libro con la RG90. Las cifras fuera de tolerancia se marcan en rojo.</p>
+              <p class="qa-lede">Cada fila compara el libro con la RG 90/2021. Las cifras fuera de tolerancia se marcan en rojo.</p>
             </div>
-            <div class="qa-eq"><div class="l"><span class="op">|</span><span class="v">Libro</span><span class="op">−</span><span class="v">RG90</span><span class="op">|</span><span class="op">≤</span><span class="n">1,00</span></div><div class="cap">criterio de coincidencia</div></div>
+            <div class="qa-eq"><div class="l"><span class="op">|</span><span class="v">Libro</span><span class="op">−</span><span class="v">RG 90/2021</span><span class="op">|</span><span class="op">≤</span><span class="n">1,00</span></div><div class="cap">criterio de coincidencia</div></div>
           </div>
           <dl class="qa-figs">
             <div><dt>Comprobantes</dt><dd data-count="418">0</dd></div>
@@ -713,12 +715,12 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
             <div><dt>Exactitud</dt><dd>97,1 %</dd></div>
           </dl>
           <table class="qa-tbl" aria-label="Resultados de conciliación de ejemplo">
-            <thead><tr><th>Razón Social</th><th class="hide-s">RUC</th><th>Total Libro</th><th>Total RG90</th><th class="hide-s">IVA 10% Libro</th><th class="hide-s">IVA 10% RG90</th><th class="hide-s">Mensaje</th></tr></thead>
+            <thead><tr><th>Razón Social</th><th class="hide-s">RUC</th><th>Total Libro</th><th>Total RG 90/2021</th><th class="hide-s">IVA 10% Libro</th><th class="hide-s">IVA 10% RG 90/2021</th><th class="hide-s">Mensaje</th></tr></thead>
             <tbody>
               <tr><td>Agroinsumos del Este S.A.</td><td class="ruc hide-s">80012345-6</td><td class="n ok">4.400.000</td><td class="n ok">4.400.000</td><td class="n ok hide-s">400.000</td><td class="n ok hide-s">400.000</td><td class="msg hide-s">Coincide perfectamente</td></tr>
               <tr class="err"><td>Ferretería Central S.R.L.</td><td class="ruc hide-s">80045678-1</td><td class="n err">2.570.000</td><td class="n err">2.750.000</td><td class="n err hide-s">233.636</td><td class="n err hide-s">250.000</td><td class="msg hide-s">No coincide en: Total, IVA 10%</td></tr>
               <tr><td>Estación de Servicio Ruta 2</td><td class="ruc hide-s">80067890-3</td><td class="n ok">1.265.000</td><td class="n ok">1.265.000</td><td class="n ok hide-s">115.000</td><td class="n ok hide-s">115.000</td><td class="msg hide-s">Coincide perfectamente</td></tr>
-              <tr class="err"><td>Casa Paraguaya S.A.</td><td class="ruc hide-s">80098765-2</td><td class="n err">1.980.000</td><td class="n err">—</td><td class="n err hide-s">180.000</td><td class="n err hide-s">—</td><td class="msg hide-s">Ausente en RG90</td></tr>
+              <tr class="err"><td>Casa Paraguaya S.A.</td><td class="ruc hide-s">80098765-2</td><td class="n err">1.980.000</td><td class="n err">—</td><td class="n err hide-s">180.000</td><td class="n err hide-s">—</td><td class="msg hide-s">Ausente en RG 90/2021</td></tr>
               <tr><td>Imprenta Guaraní S.A.</td><td class="ruc hide-s">80023456-7</td><td class="n ok">642.400</td><td class="n ok">642.400</td><td class="n ok hide-s">58.400</td><td class="n ok hide-s">58.400</td><td class="msg hide-s">Coincide perfectamente</td></tr>
             </tbody>
           </table>
@@ -755,7 +757,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
         <span class="tag">Con Quadra</span>
         <h3>Subir dos archivos y revisar lo marcado</h3>
         <ul>
-          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>El libro se cruza con la RG 90 y cada total o IVA distinto queda marcado.</li>
+          <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>El libro se cruza con la RG 90/2021 y cada total o IVA distinto queda marcado.</li>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>Las facturas en foto o PDF se leen solas: emisor, timbrado, ítems e IVA.</li>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>Cada comprobante cargado genera su asiento y alimenta libros y balances.</li>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>Las diferencias se ven antes de presentar el formulario, no después.</li>
@@ -917,7 +919,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
         <span class="eyebrow rv">Precios</span>
         <h2 class="rv d1">Planes en guaraníes,<br>según tu <span class="serif">cartera.</span></h2>
       </div>
-      <p class="lead rv d2">Todos los planes incluyen conciliación RG 90 y bancaria, importación de documentos y calculadoras. Desde Contador Independiente, el sistema contable completo.</p>
+      <p class="lead rv d2">Todos los planes incluyen conciliación RG 90/2021 y bancaria, importación de documentos y calculadoras. Desde Contador Independiente, el sistema contable completo.</p>
     </div>
     <div class="plans">
       <div class="plan rv">
@@ -926,7 +928,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
         <div class="price"><span class="cur">₲</span><span class="amt num">80.000</span><span class="per">/ mes</span></div>
         <div class="price-note">Facturación mensual</div>
         <ul>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Conciliación RG 90 y bancaria</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Conciliación RG 90/2021 y bancaria</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Importar documentos</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Activo fijo, flujo de caja y cotización</li>
           <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"/></svg>Agenda, historial y notas por cliente</li>
@@ -983,7 +985,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   <section class="cta on-dark">
     <span class="eyebrow rv">Demo de 30 minutos</span>
     <h2 class="rv d1">Traé tu registro de comprobantes.<br>Lo conciliamos <span class="serif">juntos.</span></h2>
-    <p class="rv d2">Te mostramos Quadra con la RG 90 y el libro de uno de tus clientes, y ves las diferencias en la misma reunión.</p>
+    <p class="rv d2">Te mostramos Quadra con la RG 90/2021 y el libro de uno de tus clientes, y ves las diferencias en la misma reunión.</p>
     <div class="hero-actions rv d3">
       <a href="mailto:hola@quadra.com.py" class="btn btn-primary">Agendar demo
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -1009,7 +1011,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
       </svg>
           Quadra
         </a>
-        <p class="about">Conciliación RG 90, bancaria y sistema contable para contadores y estudios contables en Paraguay.</p>
+        <p class="about">Conciliación RG 90/2021, bancaria y sistema contable para contadores y estudios contables en Paraguay.</p>
       </div>
       <div>
         <h6>Producto</h6>
