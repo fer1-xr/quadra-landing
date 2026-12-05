@@ -230,7 +230,7 @@ section{position:relative}
 .compare.after .foot strong{color:#fff}
 
 /* ---------- Conciliaciones (tabs) ---------- */
-.tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);width:max-content;margin-bottom:28px;backdrop-filter:blur(6px)}
+.tabs{max-width:100%;overflow-x:auto;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);width:max-content;margin-bottom:28px;backdrop-filter:blur(6px)}
 .tab{height:40px;padding:0 18px;border-radius:999px;font-size:14px;color:var(--ink-2);transition:background .2s,color .2s}
 .tab[aria-selected="true"]{background:var(--navy-900);color:#fff}
 .panel{display:none;grid-template-columns:1fr 1.25fr;gap:20px}
@@ -258,6 +258,66 @@ section{position:relative}
 .links svg{width:100%;height:100%}
 .vis-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-2)}
 .vis-foot .num{font-size:15px;color:var(--ink)}
+
+
+/* ---------- Pantalla de la app (RG 90) ---------- */
+.qa-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 28px;padding:2px 0 18px}
+.qa-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 100%/40px 8px repeat-x,linear-gradient(90deg,var(--line-2) 1px,transparent 1px) 0 100%/8px 4px repeat-x}
+.qa-title{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--ink)}
+.qa-lede{font-size:12.5px;line-height:1.5;color:var(--ink-2);margin-top:6px;max-width:60ch}
+.qa-eq{text-align:right;display:grid;gap:5px;justify-items:end}
+.qa-eq .l{font-family:var(--serif);font-size:25px;line-height:1;white-space:nowrap;color:var(--ink)}
+.qa-eq .v{font-style:italic}
+.qa-eq .op{margin:0 .2em;color:var(--ink-3)}
+.qa-eq .n{color:var(--blue)}
+.qa-eq .cap{font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.qa-figs{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.qa-figs div{display:grid;gap:6px;padding:12px 16px 14px;box-shadow:-1px 0 0 var(--line-2)}
+.qa-figs dt{font-size:11.5px;font-weight:500;color:var(--ink-3)}
+.qa-figs dd{font-family:var(--mono);font-size:21px;font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.qa-figs .ok dd{color:var(--ok)}
+.qa-figs .err dd{color:#B4372B}
+.qa-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.qa-tbl th{height:34px;padding:0 8px;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.qa-tbl th:first-child,.qa-tbl th:nth-child(2),.qa-tbl th:last-child{text-align:left}
+.qa-tbl td{height:38px;padding:0 8px;border-bottom:1px solid var(--line-2);white-space:nowrap;color:var(--ink)}
+.qa-tbl td:first-child{font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.qa-tbl .ruc{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.qa-tbl .n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.qa-tbl .n.ok{color:var(--ok)}
+.qa-tbl .n.err{color:#B4372B;font-weight:500}
+.qa-tbl tr.err td{background:#FDECEA}
+.qa-tbl .msg{font-size:11.5px;color:var(--ink-2)}
+.qa-tbl tbody tr:last-child td{border-bottom:3px double var(--line)}
+.qa-actions{display:flex;gap:8px;justify-content:flex-end;padding:14px 0 18px}
+.qa-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);font-size:12px;color:var(--ink-2);background:var(--surface)}
+.qa-btn svg{width:14px;height:14px}
+.qa-btn.p{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+html[data-theme="dark"] .qa-figs .err dd,html[data-theme="dark"] .qa-tbl .n.err{color:#F08A7E}
+html[data-theme="dark"] .qa-tbl tr.err td{background:rgba(240,138,126,.09)}
+html[data-theme="dark"] .qa-btn.p{background:var(--mint);border-color:var(--mint);color:var(--navy-950)}
+/* carga RG 90 */
+.qa-lados{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.qa-lado{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);display:grid;gap:10px;align-content:start}
+.qa-lado header{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start}
+.qa-lado .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--blue-bg,#E8EEFF);color:var(--blue)}
+.qa-lado .ic svg{width:16px;height:16px}
+.qa-lado h6{font-size:13px;font-weight:600;line-height:1.25;color:var(--ink)}
+.qa-lado p{font-size:11.5px;line-height:1.4;color:var(--ink-3);margin-top:3px}
+.qa-ok{font-size:11px;padding:2px 8px;border-radius:999px;color:var(--ok);background:var(--ok-bg);white-space:nowrap}
+.qa-file{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;font-size:12px;color:var(--ink-2);background:var(--paper)}
+.qa-file span:last-child{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.qa-file svg{width:16px;height:16px;flex:none;color:var(--ink-3)}
+.qa-file span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-drop{border:1px dashed var(--line);border-radius:8px;padding:9px;text-align:center;font-size:11.5px;color:var(--ink-3)}
+.qa-run{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--ink-3)}
+.panel-copy ol{list-style:none;margin-top:24px;display:grid;gap:14px;font-size:15px;counter-reset:paso}
+.panel-copy ol li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:var(--ink-2);counter-increment:paso}
+.panel-copy ol li::before{content:counter(paso);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--blue);border:1px solid var(--line);background:var(--surface)}
+.panel-copy ol li b{color:var(--ink);font-weight:500}
+.match .verdict.bad{color:#B4372B}
+html[data-theme="dark"] .match .verdict.bad{color:#F08A7E}
+@media (max-width:640px){.qa-head{grid-template-columns:1fr}.qa-eq{justify-items:start;text-align:left}.qa-figs{grid-template-columns:1fr 1fr}.qa-lados{grid-template-columns:1fr}.qa-actions .qa-btn:not(.p){display:none}.qa-tbl .hide-s{display:none}.qa-tbl td:first-child{max-width:130px}}
 
 /* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
@@ -571,18 +631,16 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
       Quadra
     </a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#conciliaciones">Módulos</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#estudios">Para estudios</a>
+      <a href="#antes">Antes y ahora</a>
+      <a href="#herramientas">Herramientas</a>
       <a href="#precios">Precios</a>
-      <a href="#faq">Preguntas</a>
     </nav>
     <div class="nav-cta">
       <button class="theme-btn" id="themeBtn" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
         <svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.2A7 7 0 017.8 3.5a7 7 0 108.7 8.7z"/></svg>
         <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>
       </button>
-      <a href="#" class="login">Ingresar</a>
+      <a href="https://contabilidad.quadra.com.py/" class="login">Ingresar</a>
       <a href="#demo" class="btn btn-primary">Solicitar demo</a>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
@@ -590,11 +648,9 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#conciliaciones">Módulos</a>
-    <a href="#como-funciona">Cómo funciona</a>
-    <a href="#estudios">Para estudios</a>
+    <a href="#antes">Antes y ahora</a>
+    <a href="#herramientas">Herramientas</a>
     <a href="#precios">Precios</a>
-    <a href="#faq">Preguntas</a>
     <a href="#demo" class="btn btn-primary">Solicitar demo</a>
   </div>
 </header>
@@ -613,7 +669,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
         <a href="#demo" class="btn btn-primary">Solicitar una demo
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
-        <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
+        <a href="#herramientas" class="btn btn-ghost">Ver herramientas</a>
       </div>
       <div class="hero-meta rv d3">
         <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5l3 3 7-7"/></svg>Montos en guaraníes, sin redondeos</span>
@@ -632,85 +688,60 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
           <div class="ws"><i>DC</i><div>Distribuidora Central S.A.<small>RUC 80012345-6 · 2026</small></div></div>
           <div class="grp">General</div>
           <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 7.5L8 3l5.5 4.5V13h-11z"/></svg>Inicio</a>
-          <a class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4.5a1.5 1.5 0 011.5 1.5V14a1.5 1.5 0 00-1.5-1.5H3zM13 3H9.5A1.5 1.5 0 008 4.5V14a1.5 1.5 0 011.5-1.5H13z"/></svg>Sistema contable</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Historial</a>
           <div class="grp">Conciliación</div>
-          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13V7M8 13V3M13 13V9"/></svg>RG 90/2021<span class="ct">12</span></a>
-          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5h12"/></svg>Bancaria<span class="ct">31</span></a>
-          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>Importar documentos</a>
+          <a class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13V7M8 13V3M13 13V9"/></svg>Conciliación RG 90/2021</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5h12"/></svg>Conciliación Bancaria</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>Importar Documentos</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="1.5"/><path d="M2 7h12M4.5 10h2"/></svg>Control de Pagos</a>
           <div class="grp">Cálculo</div>
-          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5h5M5.5 8.5h1M9.5 8.5h1M5.5 11h1M9.5 11h1"/></svg>Liquidación salarial</a>
-          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12l4-4 3 3 5-6"/><path d="M10 5h4v4"/></svg>Flujo de caja</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5h5M5.5 8.5h1M9.5 8.5h1M5.5 11h1M9.5 11h1"/></svg>Liquidación Salarial</a>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12l4-4 3 3 5-6"/><path d="M10 5h4v4"/></svg>Flujo de Caja</a>
         </aside>
         <div class="mock-main">
-          <div class="mock-top">
+          <div class="qa-head">
             <div>
-              <h4>Libro Compras · Octubre 2026</h4>
-              <p>IVA General · Cada carga genera su asiento en el Diario</p>
+              <h4 class="qa-title">Resultados de conciliación</h4>
+              <p class="qa-lede">Cada fila compara el libro con la RG90. Las cifras fuera de tolerancia se marcan en rojo.</p>
             </div>
-            <div class="tools">
-              <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 10V2M5 5l3-3 3 3M3 13h10"/></svg>Importar Marangatu</span>
-              <span class="chip dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3v10"/></svg>Nuevo</span>
-            </div>
+            <div class="qa-eq"><div class="l"><span class="op">|</span><span class="v">Libro</span><span class="op">−</span><span class="v">RG90</span><span class="op">|</span><span class="op">≤</span><span class="n">1,00</span></div><div class="cap">criterio de coincidencia</div></div>
           </div>
-          <div class="mock-menu"><span>Catastros</span><span class="on">Movimientos</span><span>Informes</span><span>Formularios</span><span>Importar-Exportar</span></div>
-          <div class="kpis">
-            <div class="kpi"><small>Comprobantes</small><strong class="num" data-count="418">0</strong><div class="delta" style="color:var(--ink-3)">Facturas, ND y NC</div></div>
-            <div class="kpi"><small>Crédito fiscal IVA</small><strong class="num">₲ <span data-count="31877300">0</span></strong><div class="delta" style="color:var(--ink-3)">10 % y 5 %</div></div>
-            <div class="kpi"><small>Coinciden con RG 90</small><strong class="num" data-count="406">0</strong><div class="bar"><i data-w="97.1"></i></div></div>
-            <div class="kpi"><small>Con diferencia</small><strong class="num" data-count="12">0</strong><div class="delta warn">Total o IVA no coincide</div></div>
-          </div>
-          <table class="tbl" aria-label="Comprobantes de ejemplo">
-            <thead><tr><th>Fecha</th><th>Proveedor · comprobante</th><th class="r">Total</th><th class="r hide-s">IVA</th><th>RG 90</th></tr></thead>
+          <dl class="qa-figs">
+            <div><dt>Comprobantes</dt><dd data-count="418">0</dd></div>
+            <div class="ok"><dt>Coinciden</dt><dd data-count="406">0</dd></div>
+            <div class="err"><dt>Discrepancias</dt><dd data-count="12">0</dd></div>
+            <div><dt>Exactitud</dt><dd>97,1 %</dd></div>
+          </dl>
+          <table class="qa-tbl" aria-label="Resultados de conciliación de ejemplo">
+            <thead><tr><th>Razón Social</th><th class="hide-s">RUC</th><th>Total Libro</th><th>Total RG90</th><th class="hide-s">IVA 10% Libro</th><th class="hide-s">IVA 10% RG90</th><th class="hide-s">Mensaje</th></tr></thead>
             <tbody>
-              <tr><td class="num">28/10</td><td class="desc">Agroinsumos del Este S.A.<small>Factura 001-001-0091233 · Tim. 16584221</small></td><td class="r num">4.400.000</td><td class="r num hide-s">400.000</td><td><span class="st ok">Coincide</span></td></tr>
-              <tr class="hl"><td class="num">28/10</td><td class="desc">Ferretería Central S.R.L.<small>Factura 001-001-0091240 · RG 90: 2.750.000</small></td><td class="r num">2.570.000</td><td class="r num hide-s">233.636</td><td><span class="st diff">Diferencia</span></td></tr>
-              <tr><td class="num">27/10</td><td class="desc">Estación de Servicio Ruta 2<small>Factura 002-003-0000871 · Tim. 15990034</small></td><td class="r num">1.265.000</td><td class="r num hide-s">115.000</td><td><span class="st ok">Coincide</span></td></tr>
-              <tr><td class="num">27/10</td><td class="desc">Ferretería Central S.R.L.<small>Nota de crédito 001-001-0000412</small></td><td class="r num">−330.000</td><td class="r num hide-s">−30.000</td><td><span class="st err">Falta en RG 90</span></td></tr>
-              <tr><td class="num">26/10</td><td class="desc">Imprenta Guaraní S.A.<small>Factura 001-002-0004812 · Tim. 16012876</small></td><td class="r num">642.400</td><td class="r num hide-s">58.400</td><td><span class="st ok">Coincide</span></td></tr>
+              <tr><td>Agroinsumos del Este S.A.</td><td class="ruc hide-s">80012345-6</td><td class="n ok">4.400.000</td><td class="n ok">4.400.000</td><td class="n ok hide-s">400.000</td><td class="n ok hide-s">400.000</td><td class="msg hide-s">Coincide perfectamente</td></tr>
+              <tr class="err"><td>Ferretería Central S.R.L.</td><td class="ruc hide-s">80045678-1</td><td class="n err">2.570.000</td><td class="n err">2.750.000</td><td class="n err hide-s">233.636</td><td class="n err hide-s">250.000</td><td class="msg hide-s">No coincide en: Total, IVA 10%</td></tr>
+              <tr><td>Estación de Servicio Ruta 2</td><td class="ruc hide-s">80067890-3</td><td class="n ok">1.265.000</td><td class="n ok">1.265.000</td><td class="n ok hide-s">115.000</td><td class="n ok hide-s">115.000</td><td class="msg hide-s">Coincide perfectamente</td></tr>
+              <tr class="err"><td>Casa Paraguaya S.A.</td><td class="ruc hide-s">80098765-2</td><td class="n err">1.980.000</td><td class="n err">—</td><td class="n err hide-s">180.000</td><td class="n err hide-s">—</td><td class="msg hide-s">Ausente en RG90</td></tr>
+              <tr><td>Imprenta Guaraní S.A.</td><td class="ruc hide-s">80023456-7</td><td class="n ok">642.400</td><td class="n ok">642.400</td><td class="n ok hide-s">58.400</td><td class="n ok hide-s">58.400</td><td class="msg hide-s">Coincide perfectamente</td></tr>
             </tbody>
           </table>
+          <div class="qa-actions"><span class="qa-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 12.5h7a3 3 0 00.4-6A4 4 0 004.2 7a2.8 2.8 0 00.3 5.5z"/></svg>Guardar en la nube</span><span class="qa-btn p"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"/></svg>Descargar Excel</span><span class="qa-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a5 5 0 109-3M12 2v3H9"/></svg>Nueva Conciliación</span></div>
         </div>
       </div>
     </div>
-    <div class="mock-float" aria-hidden="true">
-      <h5><span>Asiento automático</span><span class="num" style="color:var(--ok)">Nº 1043</span></h5>
-      <div class="match">
-        <div class="src"><i class="i-b">D</i><div>Compras 10 %<small>5.1.01.02</small></div><span class="num">4.000.000</span></div>
-        <div class="src"><i class="i-s">D</i><div>IVA crédito fiscal<small>1.1.04.01</small></div><span class="num">400.000</span></div>
-        <div class="src"><i class="i-l">H</i><div>Proveedores locales<small>2.1.01.01</small></div><span class="num">4.400.000</span></div>
-        <div class="verdict"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8.5l3 3 7-7"/></svg>Debe = Haber · ₲ 4.400.000</div>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ============ SOURCES ============ -->
-<section class="sources" aria-label="Fuentes que Quadra concilia">
-  <div class="wrap">
-    <p>Trabaja con la información que ya tenés, en el formato en que ya la tenés.</p>
-    <div class="src-list">
-      <div class="src-item"><b>Registro RG 90</b><span>Marangatu · XLSX · CSV</span></div>
-      <div class="src-item"><b>Libro compras y ventas</b><span>Excel · carga manual</span></div>
-      <div class="src-item"><b>Extractos bancarios</b><span>PDF · XLSX · CSV</span></div>
-      <div class="src-item"><b>Mayor de bancos</b><span>XLSX · XLS · CSV</span></div>
-      <div class="src-item"><b>Facturas de proveedores</b><span>Foto · PDF</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROBLEM (estilo 1) ============ -->
-<section class="sky pad">
+<!-- ============ ANTES Y AHORA ============ -->
+<section class="sky pad" id="antes">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow rv">El cierre de mes</span>
+        <span class="eyebrow rv">Antes y ahora</span>
         <h2 class="rv d1">Cuatro fuentes de verdad<br>que nunca dicen <span class="serif">lo mismo.</span></h2>
       </div>
       <p class="lead rv d2">El banco dice una cosa, el Registro de Comprobantes (Marangatú) otra, la contabilidad otra y la declaración jurada de IVA dice otra cosa. Conciliarlas a mano consume los primeros días de cada mes y ralentiza el trabajo del profesional administrativo y/o contable. Además, te expone a fiscalizaciones por las posibles diferencias entre lo declarado en tu formulario de IVA y lo declarado en tu Registro de Comprobantes de Marangatú.</p>
     </div>
     <div class="problem-grid">
       <div class="compare rv">
-        <span class="tag">Hoy</span>
+        <span class="tag">Antes</span>
         <h3>Planillas, filtros y buscar por monto</h3>
         <ul>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l8 8M13 5l-8 8"/></svg>Se descarga el registro de comprobantes y se compara con el libro fila por fila.</li>
@@ -722,7 +753,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
       </div>
       <div class="compare after rv d1">
         <span class="tag">Con Quadra</span>
-        <h3>Reglas, coincidencias y excepciones</h3>
+        <h3>Subir dos archivos y revisar lo marcado</h3>
         <ul>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>El libro se cruza con la RG 90 y cada total o IVA distinto queda marcado.</li>
           <li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9.5l3.2 3.2L14 6"/></svg>Las facturas en foto o PDF se leen solas: emisor, timbrado, ítems e IVA.</li>
@@ -735,33 +766,67 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<!-- ============ CONCILIACIONES (estilo 2) ============ -->
-<section class="blobs pad" id="conciliaciones">
+<!-- ============ HERRAMIENTAS ============ -->
+<section class="blobs pad" id="herramientas">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow rv">Módulos</span>
-        <h2 class="rv d1">La RG 90, el banco y<br>la contabilidad, <span class="serif">juntos.</span></h2>
+        <span class="eyebrow rv">Herramientas</span>
+        <h2 class="rv d1">Las que más tiempo<br>te <span class="serif">devuelven.</span></h2>
       </div>
-      <p class="lead rv d2">Elegí el contribuyente y trabajá sobre él. Quadra separa lo que cierra de lo que no, te muestra exactamente dónde está la diferencia y te lo devuelve en Excel.</p>
+      <p class="lead rv d2">Elegí el contribuyente y trabajá sobre él. Así funcionan las herramientas que más usan los contadores en Quadra.</p>
     </div>
 
-    <div class="tabs rv" role="tablist" aria-label="Tipos de conciliación">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p2" id="t2">RG 90/2021</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Bancaria</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Sistema contable</button>
+    <div class="tabs rv" role="tablist" aria-label="Herramientas">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">RG 90/2021</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Bancaria</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Importar documentos</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Sistema contable</button>
     </div>
 
-    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
       <div class="panel-copy">
-        <h3>Extracto contra mayor de bancos, movimiento por movimiento.</h3>
-        <p>Subí el libro mayor / bancos y el extracto del banco, en PDF o Excel. Quadra cruza los movimientos y te devuelve un Excel con lo que coincide y lo que falta en cada lado.</p>
-        <ul>
-          <li>Extractos en PDF, XLSX o CSV, mayor en Excel.</li>
-          <li>Lo que está en el banco y no en el libro, y al revés.</li>
-          <li>Comisiones, intereses y retenciones sin asiento, a la vista.</li>
-        </ul>
-        <div class="refs"><span class="ref">PDF · Excel</span><span class="ref">Partidas pendientes</span><span class="ref">Resultado en Excel</span></div>
+        <h3>Conciliación Registro de Comprobantes, RG 90/2021.</h3>
+        <p>Compará el libro compras / ventas con el registro de comprobantes que Marangatu tiene del contribuyente.</p>
+        <ol>
+          <li><span><b>Subí el libro.</b> Exportalo desde tu sistema contable: compras, ventas y notas de crédito del período.</span></li>
+          <li><span><b>Subí el registro de Marangatu.</b> Registro de comprobantes, consulta del período, en Excel o CSV.</span></li>
+          <li><span><b>Ejecutá la conciliación.</b> Quadra cruza comprobante por comprobante y marca en rojo las diferencias de más de 1,00 en total, IVA 10 %, IVA 5 % o exenta.</span></li>
+          <li><span><b>Descargá el Excel</b> o guardalo en el historial del cliente.</span></li>
+        </ol>
+      </div>
+      <div class="panel-vis">
+        <div class="qa-head">
+          <div>
+            <h4 class="qa-title">Conciliación Registro de Comprobantes - RG 90/2021</h4>
+            <p class="qa-lede">Compará el libro compras / ventas con el registro de comprobantes que Marangatu tiene del contribuyente.</p>
+          </div>
+        </div>
+        <div class="qa-lados">
+          <div class="qa-lado">
+            <header><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4.5a1.5 1.5 0 011.5 1.5V14a1.5 1.5 0 00-1.5-1.5H3zM13 3H9.5A1.5 1.5 0 008 4.5V14a1.5 1.5 0 011.5-1.5H13z"/></svg></span><div><h6>Libro compras / ventas</h6><p>Exportalo desde tu sistema contable.</p></div><span class="qa-ok">✓ Listo</span></header>
+            <div class="qa-file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3M6 9h4M6 11.5h3"/></svg><span>libro_compras_oct.xlsx</span><span>84 KB</span></div>
+            <div class="qa-drop">.xlsx · .xls · .csv</div>
+          </div>
+          <div class="qa-lado">
+            <header><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6l6-3 6 3M3 6v6M13 6v6M6 6v6M10 6v6M2 13h12"/></svg></span><div><h6>Registro de Comprobantes RG 90/2021</h6><p>Descargalo de Marangatu.</p></div><span class="qa-ok">✓ Listo</span></header>
+            <div class="qa-file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3M6 9h4M6 11.5h3"/></svg><span>rg90_80012345_oct.xlsx</span><span>112 KB</span></div>
+            <div class="qa-drop">.xlsx · .xls · .csv</div>
+          </div>
+        </div>
+        <div class="qa-run"><span>Diferencias de más de 1,00 se marcan en rojo.</span><span class="qa-btn p"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7-4.5z"/></svg>Ejecutar conciliación</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+      <div class="panel-copy">
+        <h3>Extracto contra mayor de bancos.</h3>
+        <p>Encontrá lo que está en el banco y no en el libro, y al revés, sin buscar movimiento por movimiento.</p>
+        <ol>
+          <li><span><b>Subí el libro mayor / bancos</b> en Excel o CSV.</span></li>
+          <li><span><b>Subí el extracto del banco</b> en PDF o Excel.</span></li>
+          <li><span><b>Quadra cruza los movimientos</b> y te devuelve un Excel con lo que coincide y lo que falta en cada lado.</span></li>
+        </ol>
       </div>
       <div class="panel-vis">
         <div class="vis-head"><b>Cuenta corriente ₲</b><span class="num">Oct 2026</span></div>
@@ -769,7 +834,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
           <div class="col">
             <span class="lbl">Banco</span>
             <div class="row m"><span>Transf. 88213</span><span class="num">8.932.500</span></div>
-            <div class="row m"><span>Cobro FE 4812</span><span class="num">12.450.000</span></div>
+            <div class="row m"><span>Cobro factura 4812</span><span class="num">12.450.000</span></div>
             <div class="row x"><span>Comisión</span><span class="num">185.000</span></div>
             <div class="row"><span>Depósito Suc. 04</span><span class="num">3.200.000</span></div>
           </div>
@@ -781,243 +846,64 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
             </svg>
           </div>
           <div class="col">
-            <span class="lbl">Libro</span>
+            <span class="lbl">Mayor de bancos</span>
             <div class="row m"><span>As. 1038 · Proveedores</span><span class="num">8.932.500</span></div>
             <div class="row m"><span>As. 1043 · Deudores</span><span class="num">12.450.000</span></div>
             <div class="row x"><span>Sin asiento</span><span class="num">—</span></div>
             <div class="row"><span>Pendiente</span><span class="num">—</span></div>
           </div>
         </div>
-        <div class="vis-foot"><span>Saldo según banco vs. libro</span><span class="num">Δ ₲ 3.385.000</span></div>
-      </div>
-    </div>
-
-    <div class="panel on" id="p2" role="tabpanel" aria-labelledby="t2">
-      <div class="panel-copy">
-        <h3>Tu libro compras / ventas contra lo que Marangatu tiene registrado.</h3>
-        <p>Cargá el registro de comprobantes que descargás de Marangatu y tu libro de compras o ventas. Quadra marca cada comprobante cuyo total o IVA no coincide, y lo que falta de un lado o del otro.</p>
-        <ul>
-          <li>Cruce por timbrado, número, RUC, fecha, total e IVA.</li>
-          <li>Cifras fuera de tolerancia marcadas en rojo.</li>
-          <li>Resultados guardados en el historial de cada cliente.</li>
-        </ul>
-        <div class="refs"><span class="ref">RG 90/2021</span><span class="ref">Compras · Ventas</span><span class="ref">Excel de resultados</span></div>
-      </div>
-      <div class="panel-vis">
-        <div class="vis-head"><b>Compras · Octubre 2026</b><span class="num">418 documentos</span></div>
-        <div class="flow">
-          <div class="col">
-            <span class="lbl">Registro RG 90</span>
-            <div class="row m"><span>001-001-0091233</span><span class="num">4.400.000</span></div>
-            <div class="row m"><span>002-003-0000871</span><span class="num">1.265.000</span></div>
-            <div class="row x"><span>001-001-0091240</span><span class="num">2.750.000</span></div>
-            <div class="row x"><span>NC 001-001-0000412</span><span class="num">−330.000</span></div>
-          </div>
-          <div class="links" aria-hidden="true">
-            <svg viewBox="0 0 46 200" preserveAspectRatio="none" fill="none">
-              <path d="M0 42 C23 42 23 42 46 42" stroke="#12B886" stroke-width="1.5"/>
-              <path d="M0 88 C23 88 23 88 46 88" stroke="#12B886" stroke-width="1.5"/>
-              <path d="M0 134 C23 134 23 134 46 134" stroke="#C98A12" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <path d="M0 180 C23 180 23 180 46 180" stroke="#C98A12" stroke-width="1.5" stroke-dasharray="3 3"/>
-            </svg>
-          </div>
-          <div class="col">
-            <span class="lbl">Libro de compras</span>
-            <div class="row m"><span>Registrado</span><span class="num">4.400.000</span></div>
-            <div class="row m"><span>Registrado</span><span class="num">1.265.000</span></div>
-            <div class="row x"><span>Monto distinto</span><span class="num">2.570.000</span></div>
-            <div class="row x"><span>No registrada</span><span class="num">—</span></div>
-          </div>
-        </div>
-        <div class="vis-foot"><span>Documentos con observación</span><span class="num">12 de 418</span></div>
+        <div class="vis-foot"><span>Movimientos sin pareja</span><span class="num">2 de 4</span></div>
       </div>
     </div>
 
     <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
       <div class="panel-copy">
-        <h3>Libros, asientos, balances y formularios en un mismo lugar.</h3>
-        <p>Cargá compras, ventas, notas de crédito, recibos y retenciones: cada comprobante genera su asiento en el Diario. Los menús se adaptan al régimen del contribuyente (IVA, IRE, IRP) y los informes salen listos en PDF y Excel.</p>
-        <ul>
-          <li>Libro Diario, Mayor, Inventario y libros rubricados.</li>
-          <li>Balance RG 49/14 (Anexos 1 a 6), Estado de Resultados y flujo de efectivo.</li>
-          <li>Resumen de IVA e IRP, retenciones, timbrados y formularios.</li>
-        </ul>
-        <div class="refs"><span class="ref">Plan de cuentas</span><span class="ref">RG 49/14</span><span class="ref">Cierre de ejercicio</span></div>
+        <h3>Facturas en foto o PDF, datos en Excel.</h3>
+        <p>Dejá de tipear facturas de proveedores una por una.</p>
+        <ol>
+          <li><span><b>Subí fotos o PDF</b> de las facturas de tus proveedores, varias a la vez.</span></li>
+          <li><span><b>Quadra lee cada una:</b> emisor, timbrado, número, fecha, cliente, ítems, totales e IVA.</span></li>
+          <li><span><b>Te devuelve todo en un Excel</b>, listo para revisar o importar al libro de compras.</span></li>
+        </ol>
       </div>
       <div class="panel-vis">
-        <div class="vis-head"><b>Resumen general de IVA · Octubre 2026</b><span class="num">IVA General</span></div>
+        <div class="vis-head"><b>factura_ferreteria_central.jpg</b><span class="num">Leída</span></div>
         <table class="tbl">
-          <thead><tr><th>Concepto</th><th class="r">Libro</th><th class="r">RG 90</th><th class="r">Δ</th></tr></thead>
           <tbody>
-            <tr><td>Débito fiscal 10 %</td><td class="r num">48.212.727</td><td class="r num">48.212.727</td><td class="r num" style="color:var(--ok)">0</td></tr>
-            <tr><td>Débito fiscal 5 %</td><td class="r num">3.104.762</td><td class="r num">3.104.762</td><td class="r num" style="color:var(--ok)">0</td></tr>
-            <tr class="hl"><td>Crédito fiscal 10 %</td><td class="r num">31.877.300</td><td class="r num">31.713.664</td><td class="r num" style="color:var(--warn)">163.636</td></tr>
-            <tr><td>Crédito fiscal 5 %</td><td class="r num">1.284.190</td><td class="r num">1.284.190</td><td class="r num" style="color:var(--ok)">0</td></tr>
+            <tr><td style="color:var(--ink-3)">Emisor</td><td>Ferretería Central S.R.L.</td></tr>
+            <tr><td style="color:var(--ink-3)">RUC</td><td class="num">80045678-1</td></tr>
+            <tr><td style="color:var(--ink-3)">Timbrado · número</td><td class="num">16584221 · 001-001-0091240</td></tr>
+            <tr><td style="color:var(--ink-3)">Fecha</td><td class="num">28/10/2026</td></tr>
+            <tr><td style="color:var(--ink-3)">Total</td><td class="num">2.570.000</td></tr>
+            <tr><td style="color:var(--ink-3)">IVA 10 %</td><td class="num">233.636</td></tr>
           </tbody>
         </table>
-        <div class="vis-foot"><span>Origen de la diferencia</span><span style="font-size:13px">Factura 001-001-0091240 · total registrado distinto</span></div>
+        <div class="vis-foot"><span>Resultado</span><span style="font-size:13px">Excel con una fila por factura</span></div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section class="pad" id="como-funciona" style="background:var(--surface)">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow rv">Cómo funciona</span>
-        <h2 class="rv d1">Del comprobante al balance<br>en cuatro <span class="serif">pasos.</span></h2>
+    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+      <div class="panel-copy">
+        <h3>Libros, asientos, balances y formularios.</h3>
+        <p>Desde el plan Contador Independiente, llevá la contabilidad completa de cada cliente.</p>
+        <ol>
+          <li><span><b>Cargá o importá</b> compras, ventas, notas de crédito, recibos y retenciones. Cada comprobante genera su asiento en el Diario.</span></li>
+          <li><span><b>Los menús se adaptan</b> al régimen del contribuyente: IVA, IRE o IRP.</span></li>
+          <li><span><b>Sacá los informes</b>: Diario, Mayor, Balance RG 49/14, resumen de IVA e IRP y formularios, en PDF y Excel.</span></li>
+        </ol>
       </div>
-      <p class="lead rv d2">Empezá por las conciliaciones con lo que ya exporta tu sistema, o llevá toda la contabilidad del cliente en Quadra.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv">
-        <span class="n">01</span>
-        <h3>Elegí el cliente</h3>
-        <p>Cargá tus contribuyentes con su RUC, ejercicio e impuestos. Quadra arma el espacio de trabajo según su régimen.</p>
-        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 200 96" fill="none"><rect x="40" y="22" width="34" height="44" rx="4" stroke="#8A9AB0"/><rect x="83" y="22" width="34" height="44" rx="4" stroke="#8A9AB0"/><rect x="126" y="22" width="34" height="44" rx="4" stroke="#1F5BFF"/><path d="M47 34h20M47 42h14M90 34h20M90 42h14M133 34h20M133 42h14" stroke="#C6D2E1"/><path d="M143 72v8M139 76l4 4 4-4" stroke="#1F5BFF"/></svg></div>
-      </div>
-      <div class="step rv d1">
-        <span class="n">02</span>
-        <h3>Importá</h3>
-        <p>Soltá el registro de Marangatu, planillas de compras y ventas, extractos o fotos de facturas. Quadra reconoce qué es cada archivo.</p>
-        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 200 96" fill="none"><g stroke="#8A9AB0"><rect x="34" y="20" width="46" height="12" rx="3"/><rect x="34" y="42" width="46" height="12" rx="3"/><rect x="34" y="64" width="46" height="12" rx="3"/><rect x="120" y="20" width="46" height="12" rx="3"/><rect x="120" y="42" width="46" height="12" rx="3"/><rect x="120" y="64" width="46" height="12" rx="3"/></g><path d="M80 26h40M80 48h40" stroke="#12B886" stroke-width="1.5"/><path d="M80 70h40" stroke="#C98A12" stroke-width="1.5" stroke-dasharray="3 3"/></svg></div>
-      </div>
-      <div class="step rv d2">
-        <span class="n">03</span>
-        <h3>Conciliá</h3>
-        <p>Cruzá el libro contra la RG 90 y el mayor contra el banco. Trabajás solo sobre lo que no coincide.</p>
-        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 200 96" fill="none"><rect x="46" y="18" width="108" height="60" rx="6" stroke="#8A9AB0"/><path d="M58 34h52M58 48h40M58 62h46" stroke="#C6D2E1"/><circle cx="136" cy="48" r="10" stroke="#C98A12"/><path d="M136 43v6M136 52v1" stroke="#C98A12" stroke-width="1.5"/></svg></div>
-      </div>
-      <div class="step rv d3">
-        <span class="n">04</span>
-        <h3>Informá</h3>
-        <p>Sacá libros, balances, resúmenes de IVA e IRP y formularios en PDF y Excel, con el cierre de ejercicio automático.</p>
-        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 200 96" fill="none"><rect x="70" y="40" width="60" height="40" rx="6" stroke="currentColor"/><path d="M82 40V30a18 18 0 0136 0v10" stroke="currentColor"/><path d="M89 60l7 7 15-15" stroke="#12B886" stroke-width="1.6"/></svg></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BENTO (estilo 1) ============ -->
-<section class="sky pad">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow rv">Producto</span>
-        <h2 class="rv d1">Hecho para el control,<br>no para la <span class="serif">vitrina.</span></h2>
-      </div>
-      <p class="lead rv d2">Las funciones que importan cuando alguien pregunta, meses después, por qué un saldo quedó como quedó.</p>
-    </div>
-    <div class="bento">
-      <div class="card c-4 rv">
-        <div class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v3M9 13v3M2 9h3M13 9h3"/><circle cx="9" cy="9" r="4"/></svg></div>
-        <h3>Auditoría de movimientos</h3>
-        <p>Cada alta, modificación y borrado queda con fecha y usuario, y guarda la versión anterior del registro. Lo borrado pasa 90 días en la papelera antes de irse.</p>
-        <div class="audit">
-          <div><time>01/11 09:14</time><span><b>M. Benítez</b> registró factura de compra</span><em>001-001-0091233</em></div>
-          <div><time>01/11 09:31</time><span><b>M. Benítez</b> modificó asiento manual</span><em>As. 1051</em></div>
-          <div><time>01/11 11:02</time><span><b>L. Supervisor</b> restauró recibo desde la papelera</span><em>Rec. 0213</em></div>
-        </div>
-      </div>
-      <div class="card c-2 dark rv d1" id="estudios">
-        <div class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="10" y="3" width="6" height="5" rx="1"/><rect x="2" y="10" width="6" height="5" rx="1"/><rect x="10" y="10" width="6" height="5" rx="1"/></svg></div>
-        <h3>Toda tu cartera</h3>
-        <p>Clientes, vencimientos, tareas y notas de reuniones, en un solo lugar.</p>
-        <div class="clients">
-          <div class="client"><i>DC</i>Distribuidora Central<span class="p">IVA · 07/11</span></div>
-          <div class="client"><i>AG</i>Agroinsumos del Este<span class="p">IVA · 09/11</span></div>
-          <div class="client"><i>CM</i>Clínica Mburucuyá<span class="p">IRP · 12/11</span></div>
-        </div>
-      </div>
-      <div class="card c-3 rv">
-        <div class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h12M3 9h8M3 13h5"/></svg></div>
-        <h3>Facturas que se cargan solas</h3>
-        <p>Subí fotos o PDF de las facturas de tus proveedores y Quadra lee cada dato. Te lo devuelve en Excel, listo para importar.</p>
-        <div class="rules">
-          <div><span class="k">emisor</span> Ferretería Central S.R.L. · <span class="v">80045678-1</span></div>
-          <div><span class="k">timbrado</span> 16584221 · <span class="k">nº</span> 001-001-0091240</div>
-          <div><span class="k">total</span> <span class="v">2.570.000</span> · <span class="k">IVA 10 %</span> <span class="v">233.636</span></div>
-        </div>
-      </div>
-      <div class="card c-3 rv d1">
-        <div class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v9M5.5 7.5L9 11l3.5-3.5M3 15h12"/></svg></div>
-        <h3>Calculadoras que ya conocen la ley</h3>
-        <p>Liquidación salarial, venta de inmuebles y rodados, flujo de caja y cotizaciones de la DNIT, con reportes en PDF y Excel.</p>
-        <div class="export"><span class="ref">Liquidación salarial</span><span class="ref">Venta de activo fijo</span><span class="ref">Flujo de caja</span><span class="ref">Cotización DNIT</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ AUDIENCE ============ -->
-<section class="pad" style="background:var(--surface)">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow rv">Para quién</span>
-        <h2 class="rv d1">Dos formas de trabajar,<br>una misma <span class="serif">precisión.</span></h2>
-      </div>
-      <p class="lead rv d2">Quadra acompaña al contador que trabaja solo y al estudio que reparte decenas de contribuyentes entre su equipo.</p>
-    </div>
-    <div class="aud">
-      <div class="aud-card rv">
-        <span class="tag">Contadores</span>
-        <h3>Para el auxiliar y el contador independiente</h3>
-        <p>Conciliá la RG 90 y los bancos de tus clientes, y llevá su contabilidad con libros, balances y formularios, sin saltar entre planillas.</p>
-        <dl>
-          <div><dt>Clientes</dt><dd>Hasta 15 o 35</dd></div>
-          <div><dt>Regímenes</dt><dd>IVA, IRE e IRP</dd></div>
-          <div><dt>Agenda</dt><dd>Vencimientos y tareas</dd></div>
-          <div><dt>Historial</dt><dd>Por cliente</dd></div>
-        </dl>
-      </div>
-      <div class="aud-card rv d1">
-        <span class="tag">Estudios contables</span>
-        <h3>Para quienes cierran el mes de muchos clientes</h3>
-        <p>Creá usuarios para tus funcionarios, asigná a cada uno sus clientes y mirá quién cargó o modificó cada movimiento.</p>
-        <dl>
-          <div><dt>Clientes</dt><dd>Según tu estudio</dd></div>
-          <div><dt>Equipo</dt><dd>Usuarios sin tope</dd></div>
-          <div><dt>Permisos</dt><dd>Por usuario y cliente</dd></div>
-          <div><dt>Control</dt><dd>Movimientos por usuario</dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TRUST (estilo 2) ============ -->
-<section class="blobs pad">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow rv">Seguridad y control</span>
-        <h2 class="rv d1">Información financiera,<br>tratada como <span class="serif">tal.</span></h2>
-      </div>
-      <p class="lead rv d2">Los datos de tus clientes son confidenciales. Quadra está diseñado con controles de acceso y trazabilidad desde el primer día.</p>
-    </div>
-    <div class="trust rv">
-      <div>
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V5z"/></svg>
-        <h3>Cifrado</h3>
-        <p>Datos cifrados en tránsito y en reposo.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="8" r="3.5"/><path d="M4 19c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg>
-        <h3>Permisos por usuario</h3>
-        <p>Cada funcionario ve solo los clientes que le asignás.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="14" height="10" rx="2"/><path d="M7 9V6.5a4 4 0 018 0V9"/></svg>
-        <h3>Papelera y versiones</h3>
-        <p>Lo borrado se restaura y cada cambio guarda la versión anterior.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h14v14H4z"/><path d="M8 9h6M8 13h4"/></svg>
-        <h3>Datos tuyos</h3>
-        <p>Descargá un respaldo completo cuando quieras y restauralo desde Importar.</p>
+      <div class="panel-vis">
+        <div class="vis-head"><b>Asiento automático Nº 1043</b><span class="num">Libro Compras</span></div>
+        <table class="tbl">
+          <thead><tr><th>Cuenta</th><th class="r">Debe</th><th class="r">Haber</th></tr></thead>
+          <tbody>
+            <tr><td>5.1.01.02 · Compras gravadas 10 %</td><td class="r num">4.000.000</td><td class="r num">—</td></tr>
+            <tr><td>1.1.04.01 · IVA crédito fiscal 10 %</td><td class="r num">400.000</td><td class="r num">—</td></tr>
+            <tr><td>2.1.01.01 · Proveedores locales</td><td class="r num">—</td><td class="r num">4.400.000</td></tr>
+          </tbody>
+        </table>
+        <div class="vis-foot"><span>Debe = Haber</span><span class="num" style="color:var(--ok)">₲ 4.400.000</span></div>
       </div>
     </div>
   </div>
@@ -1092,39 +978,6 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="pad" id="faq" style="background:var(--paper)">
-  <div class="wrap faq-wrap">
-    <div>
-      <span class="eyebrow rv">Preguntas frecuentes</span>
-      <h2 class="rv d1">Lo que suelen<br>preguntarnos <span class="serif">primero.</span></h2>
-      <p class="lead rv d2">Si tu duda no está acá, escribinos y te respondemos un contador, no un bot.</p>
-    </div>
-    <div class="faq rv d1">
-      <div class="q open">
-        <button aria-expanded="true">¿Tengo que cambiar mi sistema contable?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></button>
-        <div class="a"><div><p>No es obligatorio. Las conciliaciones trabajan con lo que tu sistema ya exporta en Excel o CSV. Si querés, desde el plan Contador Independiente podés llevar toda la contabilidad en Quadra: libros, asientos, balances y formularios.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">¿De dónde salen los comprobantes?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></button>
-        <div class="a"><div><p>Importás el registro de comprobantes que descargás de Marangatu, planillas de compras y ventas en Excel, o fotos y PDF de facturas. Quadra reconoce qué es cada archivo y te muestra qué va a entrar antes de cargarlo.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">¿Quadra presenta declaraciones ante la DNIT?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></button>
-        <div class="a"><div><p>No. Quadra prepara los formularios y resúmenes para que lo declarado sea consistente con tus libros y con la RG 90. La presentación en Marangatu la sigue haciendo el contribuyente o su contador.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">¿Funciona con cuentas en dólares?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></button>
-        <div class="a"><div><p>Sí. Los comprobantes se cargan en su moneda, Quadra consulta la cotización de la DNIT por fecha y genera los asientos de valuación en moneda extranjera al cierre.</p></div></div>
-      </div>
-      <div class="q">
-        <button aria-expanded="false">¿Cuánto lleva la implementación?<span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></button>
-        <div class="a"><div><p>La primera conciliación RG 90 se puede hacer el mismo día que cargás el cliente. Para estudios, recomendamos empezar con algunos clientes y sumar el resto de la cartera de forma gradual.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CTA (estilo 3) ============ -->
 <div class="cta-wrap" id="demo">
   <section class="cta on-dark">
@@ -1160,11 +1013,11 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
       </div>
       <div>
         <h6>Producto</h6>
-        <ul><li><a href="#conciliaciones">Conciliación RG 90</a></li><li><a href="#conciliaciones">Conciliación bancaria</a></li><li><a href="#conciliaciones">Sistema contable</a></li><li><a href="#precios">Precios</a></li></ul>
+        <ul><li><a href="#herramientas">Conciliación RG 90/2021</a></li><li><a href="#herramientas">Conciliación bancaria</a></li><li><a href="#herramientas">Sistema contable</a></li><li><a href="#precios">Precios</a></li></ul>
       </div>
       <div>
         <h6>Recursos</h6>
-        <ul><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#">Guía de implementación</a></li><li><a href="#">Novedades</a></li></ul>
+        <ul><li><a href="#antes">Antes y ahora</a></li><li><a href="https://contabilidad.quadra.com.py/">Ingresar a la app</a></li></ul>
       </div>
       <div>
         <h6>Contacto</h6>
