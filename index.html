@@ -334,6 +334,8 @@ html[data-theme="dark"] .qa-btn.p{background:var(--mint);border-color:var(--mint
 .match .verdict.bad{color:#B4372B}
 html[data-theme="dark"] .match .verdict.bad{color:#F08A7E}
 @media (max-width:640px){.qa-head{grid-template-columns:1fr}.qa-eq{justify-items:start;text-align:left}.qa-figs{grid-template-columns:1fr 1fr}.qa-lados{grid-template-columns:1fr}.qa-actions .qa-btn:not(.p){display:none}.qa-tbl .hide-s{display:none}.qa-tbl td:first-child{max-width:130px}}
+@media (max-width:640px){.qa-tbl th{white-space:normal;line-height:1.25;height:auto;padding:8px 6px;vertical-align:bottom}.qa-tbl td{padding:0 6px}.qa-tbl td:first-child{max-width:112px}.qa-run{flex-wrap:wrap}.qa-btn{white-space:nowrap}}
+@media (max-width:380px){.qa-tbl{font-size:11.5px}.qa-tbl td:first-child{max-width:96px}}
 
 /* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
@@ -470,6 +472,7 @@ footer .about{margin-top:16px;max-width:320px;color:var(--ink-3)}
 footer h6{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:16px}
 footer ul{list-style:none;display:grid;gap:10px}
 footer a:hover{color:var(--ink)}
+@media (max-width:640px){footer ul{gap:2px}footer ul a,.foot-bottom a{display:inline-block;padding:7px 0}}
 .foot-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);flex-wrap:wrap}
 
 
