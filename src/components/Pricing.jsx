@@ -64,7 +64,7 @@ export default function Pricing() {
         <div className="q-pricing__header">
           <h2 className="q-pricing__title">Planes simples y transparentes</h2>
           <p className="q-pricing__subtitle">
-            Sin sorpresas. Cancela en cualquier momento. Todos los planes incluyen 14 días de prueba gratis.
+            Sin sorpresas. Cancela en cualquier momento. Todos los planes incluyen 2 días de prueba gratis.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export default function Pricing() {
             </details>
             <details className="q-faq-item">
               <summary>¿Hay periodo de prueba?</summary>
-              <p>Sí, 14 días completamente gratis sin necesidad de tarjeta de crédito. Acceso a todas las features.</p>
+              <p>Sí, 2 días completamente gratis sin necesidad de tarjeta de crédito. Acceso a todas las features.</p>
             </details>
             <details className="q-faq-item">
               <summary>¿Ofrecen descuentos por volumen?</summary>

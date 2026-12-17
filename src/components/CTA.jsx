@@ -7,7 +7,7 @@ export default function CTA() {
       <div className="q-container">
         <div className="q-cta-final__content">
           <h2>¿Listo para simplificar tus conciliaciones?</h2>
-          <p>Comienza tu prueba gratuita de 14 días hoy. No requiere tarjeta de crédito.</p>
+          <p>Comienza tu prueba gratuita de 2 días hoy. No requiere tarjeta de crédito.</p>
           <a href={SIGNUP_URL} className="q-btn q-btn--primary q-btn--lg q-cta-final__btn">
             Probar gratis ahora
           </a>
