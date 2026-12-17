@@ -186,6 +186,18 @@ html[data-theme="dark"] .st.err{color:#F08A7E;background:rgba(240,138,126,.12)}
 .match .verdict{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ok);padding-top:4px}
 .match .verdict svg{width:15px;height:15px}
 
+/* ---------- Funciones ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.feat{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:26px 26px 24px;display:flex;flex-direction:column;transition:background-color .35s ease,border-color .35s ease}
+.feat .ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:18px;color:var(--blue);background:var(--surface-2)}
+.feat .ico svg{width:17px;height:17px}
+.feat h3{font-size:19px;letter-spacing:-.015em;line-height:1.25;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--ink-2)}
+.feat .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.feat .chips span{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-3)}
+@media (max-width:960px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.feat-grid{grid-template-columns:1fr}}
+
 /* ---------- Light section bg: estilo 1 (cielo) ---------- */
 .sky{position:relative;background:
   radial-gradient(90% 60% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 60%),
@@ -641,6 +653,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
     <nav class="nav-links" aria-label="Principal">
       <a href="#antes">Antes y ahora</a>
       <a href="#herramientas">Herramientas</a>
+      <a href="#funciones">Funciones</a>
       <a href="#precios">Precios</a>
     </nav>
     <div class="nav-cta">
@@ -658,6 +671,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   <div class="mobile-menu" id="mobileMenu">
     <a href="#antes">Antes y ahora</a>
     <a href="#herramientas">Herramientas</a>
+      <a href="#funciones">Funciones</a>
     <a href="#precios">Precios</a>
     <a href="https://contabilidad.quadra.com.py/">Ingresar</a>
     <a href="https://contabilidad.quadra.com.py/" class="btn btn-primary">Probar gratis 14 días</a>
@@ -673,7 +687,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
     <div class="hero-copy">
       <span class="pill rv"><b>Quadra</b> Conciliación RG 90/2021, bancaria y sistema contable</span>
       <h1 class="rv d1">Cada guaraní,<br><span class="serif">conciliado.</span></h1>
-      <p class="sub rv d2">Quadra cruza tu libro de compras y ventas con el registro de comprobantes de Marangatu y tus extractos con el mayor de bancos. Y lleva la contabilidad de cada cliente: libros, asientos, balances y formularios en un mismo lugar.</p>
+      <p class="sub rv d2">Quadra cruza tu libro de compras y ventas con el registro de comprobantes de Marangatu y cada movimiento del banco con su factura. Y lleva la contabilidad de cada cliente: libros, asientos, balances y formularios en un mismo lugar.</p>
       <div class="hero-actions rv d3">
         <a href="https://contabilidad.quadra.com.py/" class="btn btn-primary">Probar gratis 14 días
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -830,12 +844,12 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
 
     <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
       <div class="panel-copy">
-        <h3>Extracto contra mayor de bancos.</h3>
-        <p>Encontrá lo que está en el banco y no en el libro, y al revés, sin buscar movimiento por movimiento.</p>
+        <h3>Cada pago y cobro, con su factura.</h3>
+        <p>Subí el extracto y Quadra encuentra la factura de compra o de venta de cada movimiento, sin buscar uno por uno.</p>
         <ol>
-          <li><span><b>Subí el libro mayor / bancos</b> en Excel o CSV.</span></li>
-          <li><span><b>Subí el extracto del banco</b> en PDF o Excel.</span></li>
-          <li><span><b>Quadra cruza los movimientos</b> y te devuelve un Excel con lo que coincide y lo que falta en cada lado.</span></li>
+          <li><span><b>Subí el extracto del banco</b> en PDF, de un mes y una cuenta, en guaraníes o dólares.</span></li>
+          <li><span><b>Quadra cruza cada movimiento</b> con los libros de compras y ventas del cliente.</span></li>
+          <li><span><b>Te devuelve un Excel</b> con la factura y el proveedor o cliente de cada movimiento, y las facturas que no aparecen en el banco. Vos decidís cómo registrarlo.</span></li>
         </ol>
       </div>
       <div class="panel-vis">
@@ -856,14 +870,14 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
             </svg>
           </div>
           <div class="col">
-            <span class="lbl">Mayor de bancos</span>
-            <div class="row m"><span>As. 1038 · Proveedores</span><span class="num">8.932.500</span></div>
-            <div class="row m"><span>As. 1043 · Deudores</span><span class="num">12.450.000</span></div>
-            <div class="row x"><span>Sin asiento</span><span class="num">—</span></div>
+            <span class="lbl">Libros de compras y ventas</span>
+            <div class="row m"><span>Compra 001-001-0091240</span><span class="num">8.932.500</span></div>
+            <div class="row m"><span>Venta 001-002-0004812</span><span class="num">12.450.000</span></div>
+            <div class="row x"><span>Sin factura</span><span class="num">—</span></div>
             <div class="row"><span>Pendiente</span><span class="num">—</span></div>
           </div>
         </div>
-        <div class="vis-foot"><span>Movimientos sin pareja</span><span class="num">2 de 4</span></div>
+        <div class="vis-foot"><span>Movimientos sin factura</span><span class="num">2 de 4</span></div>
       </div>
     </div>
 
@@ -915,6 +929,75 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
         </table>
         <div class="vis-foot"><span>Debe = Haber</span><span class="num" style="color:var(--ok)">₲ 4.400.000</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNCIONES ============ -->
+<section class="pad" id="funciones">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow rv">Funciones</span>
+        <h2 class="rv d1">Todo el estudio,<br>en un <span class="serif">mismo lugar.</span></h2>
+      </div>
+      <p class="lead rv d2">Además de conciliar, Quadra lleva la contabilidad, arma los formularios y ordena el mes de toda tu cartera. Con verificación en dos pasos, historial de cada cambio y papelera de 90 días.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3M6 8h4M6 10.5h4"/></svg></span>
+        <h3>Formularios calculados.</h3>
+        <p>Quadra completa las casillas con lo cargado y solo muestra los que corresponden a los impuestos del cliente.</p>
+        <div class="chips"><span>120 IVA</span><span>500</span><span>501</span><span>502</span><span>515</span><span>516</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"/></svg></span>
+        <h3>RG 90 y Hechauka, listos para subir.</h3>
+        <p>Exportá el .zip de la RG 90/2021 del mes o del ejercicio para importarlo tal cual en Marangatu, y los libros 211 y 221 para Hechauka.</p>
+        <div class="chips"><span>.zip Marangatu</span><span>Hechauka 3.2.1</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5"/><path d="M5 6.5h1M5 9.5h1M7.5 6.5h3.5M7.5 9.5h3.5"/></svg></span>
+        <h3>Facturas electrónicas por CDC.</h3>
+        <p>Pegá el CDC de 44 dígitos o subí el XML del proveedor y el comprobante se completa solo. Las facturas en foto o PDF se leen solas.</p>
+        <div class="chips"><span>CDC</span><span>XML</span><span>KuDE</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 13.5h11M4 11V7M7 11V4M10 11V8M13 11V5.5"/></svg></span>
+        <h3>Balances e informes.</h3>
+        <p>Diario, Mayor, Balance RG 49/14 con Anexos 1 a 6, Estado de Resultados, informes financieros y resúmenes de IVA e IRP, en PDF y Excel.</p>
+        <div class="chips"><span>RG 49/14</span><span>RG 55/2020</span><span>Form. 145</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3z"/><path d="M6 8.5l1.5 1.5L10.5 7"/></svg></span>
+        <h3>Libros rubricados.</h3>
+        <p>Cargá la imagen de la rúbrica y Quadra la estampa en cada hoja, numera los folios y lleva la cuenta de hojas por tomo.</p>
+        <div class="chips"><span>PDF</span><span>Folios</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M5 7h4M7 5v4"/></svg></span>
+        <h3>Analizadores que revisan por vos.</h3>
+        <p>Benford, Euclides, Bayes y López revisan balances, IRE Simple, IRP e IVA, y marcan errores, topes de la Ley 6380 y gastos no deducibles.</p>
+        <div class="chips"><span>Benford</span><span>Euclides</span><span>Bayes</span><span>López</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3M5 9.5l1.5 1.5L9.5 8"/></svg></span>
+        <h3>Cronograma mensual de la cartera.</h3>
+        <p>Una fila por cliente con las tareas del mes según su RUC e impuestos: libros, RG 90, formulario 120, pagos y honorarios. Con vencimientos y timbrados por vencer.</p>
+        <div class="chips"><span>Vencimientos</span><span>Timbrados</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5h5M5.5 8h1M8 8h1M10.5 8h0M5.5 10.5h1M8 10.5h1M10.5 10.5h0"/></svg></span>
+        <h3>Cálculos del día a día.</h3>
+        <p>Liquidación salarial según el Código del Trabajo, flujo de caja con tres escenarios, venta de activo fijo, control de cuotas y cotizaciones de la DNIT.</p>
+        <div class="chips"><span>Salarios</span><span>Flujo de caja</span><span>Cotización</span></div>
+      </article>
+      <article class="feat rv">
+        <span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5M11 3.5a2.3 2.3 0 010 4.4M12.5 10.5c1 .6 1.7 1.6 2 3"/></svg></span>
+        <h3>Clientes y equipo.</h3>
+        <p>Dá de alta un cliente con su constancia de RUC o desde el padrón de la DNIT. Sumá funcionarios y elegí qué clientes ven y qué pueden cargar, modificar o borrar.</p>
+        <div class="chips"><span>Constancia RUC</span><span>Permisos</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -992,10 +1075,10 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
   <section class="cta on-dark">
     <span class="eyebrow rv">Prueba gratis · 14 días</span>
     <h2 class="rv d1">Probá Quadra gratis<br>por <span class="serif">14 días.</span></h2>
-    <p class="rv d2">Creá tu cuenta y usá el sistema contable completo con tus propios clientes. Sin tarjeta de crédito y sin compromiso.</p>
+    <p class="rv d2">Creá tu cuenta y usá el sistema contable completo con hasta 3 de tus clientes. Sin tarjeta de crédito y sin compromiso.</p>
     <ol class="trial-steps rv d2">
       <li><b>1</b>Creá tu cuenta en Quadra</li>
-      <li><b>2</b>Confirmá el código que te llega por correo</li>
+      <li><b>2</b>Confirmá tu correo con el enlace que te enviamos</li>
       <li><b>3</b>Empezá a conciliar al instante</li>
     </ol>
     <div class="hero-actions rv d3">
@@ -1028,7 +1111,7 @@ html[data-theme="dark"] .switch{background:rgba(255,255,255,.14)}
       </div>
       <div>
         <h6>Producto</h6>
-        <ul><li><a href="#herramientas">Conciliación RG 90/2021</a></li><li><a href="#herramientas">Conciliación bancaria</a></li><li><a href="#herramientas">Sistema contable</a></li><li><a href="#precios">Precios</a></li></ul>
+        <ul><li><a href="#herramientas">Conciliación RG 90/2021</a></li><li><a href="#herramientas">Conciliación bancaria</a></li><li><a href="#herramientas">Sistema contable</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#precios">Precios</a></li></ul>
       </div>
       <div>
         <h6>Recursos</h6>
